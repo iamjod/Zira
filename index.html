@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Zira</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #4a69bd 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        .snow {
+            position: fixed;
+            top: -100px;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .snowflake {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1em;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .clock-container {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .clock {
+            width: 200px;
+            height: 200px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            position: relative;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .clock-hand {
+            position: absolute;
+            background: white;
+            transform-origin: bottom center;
+            left: 50%;
+            bottom: 50%;
+        }
+
+        .hour-hand {
+            width: 4px;
+            height: 60px;
+            margin-left: -2px;
+        }
+
+        .minute-hand {
+            width: 3px;
+            height: 80px;
+            margin-left: -1.5px;
+        }
+
+        .second-hand {
+            width: 2px;
+            height: 90px;
+            margin-left: -1px;
+            background: #ff6b6b;
+        }
+
+        .clock-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            text-align: center;
+            opacity: 0;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .floating-memories {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .memory-card {
+            position: absolute;
+            width: 80px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .red-butterfly {
+            position: fixed;
+            font-size: 2rem;
+            color: #ff4757;
+            z-index: 3;
+            text-shadow: 0 0 10px rgba(255, 71, 87, 0.5);
+            animation: butterfly-flight 15s linear infinite;
+        }
+
+        @keyframes butterfly-flight {
+            0% {
+                transform: translateX(-100px) translateY(50vh) rotate(0deg);
+            }
+            25% {
+                transform: translateX(25vw) translateY(20vh) rotate(90deg);
+            }
+            50% {
+                transform: translateX(50vw) translateY(70vh) rotate(180deg);
+            }
+            75% {
+                transform: translateX(75vw) translateY(30vh) rotate(270deg);
+            }
+            100% {
+                transform: translateX(100vw) translateY(50vh) rotate(360deg);
+            }
+        }
+
+        .pizza-slice {
+            position: absolute;
+            font-size: 1.8rem;
+            opacity: 0.6;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .revival-text {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-family: 'Courier New', monospace;
+            color: #ff4757;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-shadow: 0 0 10px rgba(255, 71, 87, 0.8);
+            opacity: 0;
+            z-index: 4;
+            animation: revival-pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes revival-pulse {
+            0%, 90%, 100% { opacity: 0; }
+            5%, 85% { opacity: 1; }
+        }
+
+        .manga-panel {
+            position: absolute;
+            width: 120px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 3px solid rgba(255, 255, 255, 0.4);
+            border-radius: 5px;
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .school-elements {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.4;
+            animation: gentle-sway 8s ease-in-out infinite;
+        }
+
+        @keyframes gentle-sway {
+            0%, 100% { transform: translateX(0px) rotate(0deg); }
+            50% { transform: translateX(15px) rotate(5deg); }
+        }
+
+        .hinazuki-reference {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            font-size: 1.1rem;
+            color: rgba(255, 182, 193, 0.8);
+            font-style: italic;
+            text-shadow: 0 0 8px rgba(255, 182, 193, 0.5);
+            z-index: 4;
+            opacity: 0;
+            animation: fade-in-out 12s ease-in-out infinite;
+        }
+
+        @keyframes fade-in-out {
+            0%, 80%, 100% { opacity: 0; }
+            10%, 70% { opacity: 0.8; }
+        }
+
+        .content-section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .placeholder-title {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-align: center;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .placeholder-content {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.4);
+            text-align: center;
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .time-spiral {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 300px;
+            height: 300px;
+            transform: translate(-50%, -50%);
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        .spiral-line {
+            position: absolute;
+            width: 2px;
+            background: white;
+            transform-origin: bottom center;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-card {
+                padding: 2rem;
+            }
+            
+            .placeholder-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Snow Effect -->
+    <div class="snow" id="snow"></div>
+
+    <!-- Erased Easter Eggs -->
+    <div class="red-butterfly">🦋</div>
+    <div class="revival-text">REVIVAL</div>
+    <div class="hinazuki-reference">"The town where only I am missing..."</div>
+
+    <!-- Time Spiral Background -->
+    <div class="time-spiral" id="timeSpiral"></div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="floating-memories" id="floatingMemories"></div>
+        
+        <div class="clock-container">
+            <div class="clock">
+                <div class="clock-hand hour-hand" id="hourHand"></div>
+                <div class="clock-hand minute-hand" id="minuteHand"></div>
+                <div class="clock-hand second-hand" id="secondHand"></div>
+                <div class="clock-center"></div>
+            </div>
+        </div>
+
+        <h1 class="hero-title" id="heroTitle">For Zira</h1>
+        <p class="hero-subtitle" id="heroSubtitle">HAPPY RAKSHA BANDHAN :DDD</p>
+    </section>
+
+    <!-- Content Sections -->
+    <section class="content-section">
+        <div class="section-card">
+            <h2 class="placeholder-title">To my didi</h2>
+            <p class="placeholder-content">Thank you didi for just being.</p>
+        </div>
+
+        <div class="section-card">
+            <h2 class="placeholder-title">A memory</h2>
+            <p class="placeholder-content">We've known each other for long enough, and well, my fav memory is still that teddy thing, I was was scared.</p>
+        </div>
+
+        <div class="section-card">
+            <h2 class="placeholder-title">Study</h2>
+            <p class="placeholder-content">I know you study a lot, but for your brain, it can be a bit overwhelming, it's important to take breaks and relax too.</p>
+        </div>
+
+        <div class="section-card">
+            <h2 class="placeholder-title">Outro</h2>
+            <p class="placeholder-content">I hope you earn a lot of moneh this raksha bandhan, when you do, kindly slide 20% in my dm for vegetable soup. <br> <i>I i read about the Erased anime, and around the anime's theme and main idea, I made this, Veggie must know the anime.js library, he'll tell you about it. I hope you like it. </i></p>
+        </div>
+    </section>
+
+    <script>
+        // Create snow effect
+        function createSnow() {
+            const snowContainer = document.getElementById('snow');
+            const snowflakeCount = 50;
+
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.innerHTML = '❄';
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.animationDuration = Math.random() * 3 + 2 + 's';
+                snowflake.style.animationDelay = Math.random() * 2 + 's';
+                snowflake.style.fontSize = Math.random() * 10 + 10 + 'px';
+                snowContainer.appendChild(snowflake);
+            }
+        }
+
+        // Create time spiral
+        function createTimeSpiral() {
+            const spiral = document.getElementById('timeSpiral');
+            const lineCount = 12;
+
+            for (let i = 0; i < lineCount; i++) {
+                const line = document.createElement('div');
+                line.className = 'spiral-line';
+                line.style.height = 150 + i * 10 + 'px';
+                line.style.left = '50%';
+                line.style.bottom = '50%';
+                line.style.transform = `translateX(-50%) rotate(${i * 30}deg)`;
+                spiral.appendChild(line);
+            }
+        }
+
+        // Create floating memory cards with Erased references
+        function createFloatingMemories() {
+            const container = document.getElementById('floatingMemories');
+            const erasedSymbols = ['🦋', '🍕', '⏰', '📚', '🏫', '❄️', '🎒', '📖', '🚌', '⭐', '🌙', '💭', '📝', '🎨', '🔴'];
+            
+            // Create memory cards with symbols
+            for (let i = 0; i < 12; i++) {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.innerHTML = erasedSymbols[i % erasedSymbols.length];
+                card.style.left = Math.random() * 100 + '%';
+                card.style.top = Math.random() * 100 + '%';
+                container.appendChild(card);
+            }
+
+            // Create manga panels
+            for (let i = 0; i < 3; i++) {
+                const panel = document.createElement('div');
+                panel.className = 'manga-panel';
+                panel.innerHTML = ['18 years ago...', 'March 1988', 'Revival...'][i];
+                panel.style.left = Math.random() * 80 + 10 + '%';
+                panel.style.top = Math.random() * 80 + 10 + '%';
+                container.appendChild(panel);
+            }
+
+            // Create pizza slices
+            for (let i = 0; i < 4; i++) {
+                const pizza = document.createElement('div');
+                pizza.className = 'pizza-slice';
+                pizza.innerHTML = '🍕';
+                pizza.style.left = Math.random() * 90 + 5 + '%';
+                pizza.style.top = Math.random() * 90 + 5 + '%';
+                pizza.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(pizza);
+            }
+
+            // Create school elements
+            const schoolItems = ['📚', '🎒', '✏️', '📝'];
+            for (let i = 0; i < 6; i++) {
+                const school = document.createElement('div');
+                school.className = 'school-elements';
+                school.innerHTML = schoolItems[i % schoolItems.length];
+                school.style.left = Math.random() * 95 + '%';
+                school.style.top = Math.random() * 95 + '%';
+                school.style.animationDelay = Math.random() * 4 + 's';
+                container.appendChild(school);
+            }
+        }
+
+        // Update clock
+        function updateClock() {
+            const now = new Date();
+            const hours = now.getHours() % 12;
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+
+            const hourAngle = (hours * 30) + (minutes * 0.5);
+            const minuteAngle = minutes * 6;
+            const secondAngle = seconds * 6;
+
+            document.getElementById('hourHand').style.transform = `rotate(${hourAngle}deg)`;
+            document.getElementById('minuteHand').style.transform = `rotate(${minuteAngle}deg)`;
+            document.getElementById('secondHand').style.transform = `rotate(${secondAngle}deg)`;
+        }
+
+        // Initialize animations
+        function initAnimations() {
+            // Hero title animation
+            anime({
+                targets: '#heroTitle',
+                opacity: [0, 1],
+                translateY: [50, 0],
+                duration: 2000,
+                delay: 1000,
+                easing: 'easeOutCubic'
+            });
+
+            // Hero subtitle animation
+            anime({
+                targets: '#heroSubtitle',
+                opacity: [0, 1],
+                translateY: [30, 0],
+                duration: 1500,
+                delay: 1500,
+                easing: 'easeOutCubic'
+            });
+
+            // Clock animation
+            anime({
+                targets: '.clock',
+                scale: [0, 1],
+                rotate: [180, 0],
+                duration: 2000,
+                easing: 'easeOutElastic(1, .8)'
+            });
+
+            // Section cards animation
+            anime({
+                targets: '.section-card',
+                opacity: [0, 1],
+                translateY: [50, 0],
+                duration: 1000,
+                delay: anime.stagger(200, {start: 2000}),
+                easing: 'easeOutCubic'
+            });
+
+            // Floating memories animation (updated for new elements)
+            anime({
+                targets: '.memory-card',
+                translateY: [
+                    {value: -15, duration: 2000},
+                    {value: 0, duration: 2000}
+                ],
+                translateX: [
+                    {value: -8, duration: 1500},
+                    {value: 8, duration: 3000},
+                    {value: 0, duration: 1500}
+                ],
+                rotate: [
+                    {value: 3, duration: 2500},
+                    {value: -3, duration: 2500}
+                ],
+                delay: anime.stagger(100),
+                loop: true,
+                direction: 'alternate',
+                easing: 'easeInOutSine'
+            });
+
+            // Manga panels animation
+            anime({
+                targets: '.manga-panel',
+                opacity: [0.8, 1, 0.8],
+                scale: [0.95, 1, 0.95],
+                duration: 4000,
+                delay: anime.stagger(500),
+                loop: true,
+                easing: 'easeInOutSine'
+            });
+
+            // Pizza floating animation
+            anime({
+                targets: '.pizza-slice',
+                translateY: [
+                    {value: -25, duration: 3000},
+                    {value: 0, duration: 3000}
+                ],
+                rotate: [
+                    {value: 15, duration: 3000},
+                    {value: -15, duration: 3000}
+                ],
+                delay: anime.stagger(200),
+                loop: true,
+                direction: 'alternate',
+                easing: 'easeInOutSine'
+            });
+
+            // School elements animation
+            anime({
+                targets: '.school-elements',
+                translateX: [
+                    {value: -12, duration: 4000},
+                    {value: 12, duration: 4000}
+                ],
+                rotate: [
+                    {value: -8, duration: 4000},
+                    {value: 8, duration: 4000}
+                ],
+                delay: anime.stagger(300),
+                loop: true,
+                direction: 'alternate',
+                easing: 'easeInOutSine'
+            });
+
+            // Time spiral animation
+            anime({
+                targets: '.spiral-line',
+                rotate: function(el, i) {
+                    return [i * 30, i * 30 + 360];
+                },
+                duration: 20000,
+                loop: true,
+                easing: 'linear'
+            });
+
+            // Background gradient animation
+            anime({
+                targets: 'body',
+                background: [
+                    'linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #4a69bd 100%)',
+                    'linear-gradient(135deg, #2a5298 0%, #4a69bd 50%, #1e3c72 100%)',
+                    'linear-gradient(135deg, #4a69bd 0%, #1e3c72 50%, #2a5298 100%)'
+                ],
+                duration: 10000,
+                loop: true,
+                direction: 'alternate',
+                easing: 'easeInOutSine'
+            });
+        }
+
+        // Scroll animations
+        function handleScroll() {
+            const cards = document.querySelectorAll('.section-card');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+                
+                if (isVisible) {
+                    anime({
+                        targets: card,
+                        scale: [0.95, 1],
+                        duration: 300,
+                        easing: 'easeOutCubic'
+                    });
+                }
+            });
+        }
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', function() {
+            createSnow();
+            createTimeSpiral();
+            createFloatingMemories();
+            updateClock();
+            setInterval(updateClock, 1000);
+            initAnimations();
+            
+            window.addEventListener('scroll', handleScroll);
+        });
+
+        // Add subtle hover effects
+        document.addEventListener('mousemove', function(e) {
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            anime({
+                targets: '.floating-memories',
+                transform: `translate(${mouseX * 20 - 10}px, ${mouseY * 20 - 10}px)`,
+                duration: 1000,
+                easing: 'easeOutCubic'
+            });
+        });
+    </script>
+</body>
+</html>
